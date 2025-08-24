@@ -37,7 +37,7 @@ The project demonstrates **Entity Framework Core integration with SQL Server**, 
 Create database with EF Core migrations:
 ```bash
 dotnet ef database update
-
+```
 ---
 
 ## ▶️ Run
@@ -59,7 +59,7 @@ dotnet run
 
 Then open: https://localhost:<your_port>/Board
 
-🧪 Tests
+## 🧪 Tests
 
 Run tests with:
 
@@ -76,15 +76,10 @@ Allowed transition (ToDo → Doing)
 
 Forbidden transition (ToDo → Done)
 
-📂 Project Structure
-TaskBoard.sln
- TaskBoard/                  # MVC app
-  Controllers/BoardController.cs
-  Models/TaskItem.cs, TaskStatus.cs, TaskPriority.cs, TaskWorkflow.cs
-  Data/AppDbContext.cs, Migrations/
-  Views/Board/(Index|Create|Edit|Details|Delete).cshtml
-  Views/Shared/_Layout.cshtml (Bootstrap + theme toggle)
-  wwwroot/ (css/js)
- TaskBoard.Tests/            # xUnit tests
-  TaskItemTests.cs
-  ValidationHelper.cs
+## 📂 Project Structure
+- **Controllers/** — MVC controllers (BoardController handles CRUD + status changes)  
+- **Models/** — domain models (`TaskItem`, `TaskStatus`, `TaskPriority`, `TaskWorkflow`)  
+- **Data/** — EF Core DbContext (`AppDbContext`) and Migrations  
+- **Views/** — Razor views for tasks (Index, Create, Edit, Details, Delete)  
+- **Shared/** — shared layout (`_Layout.cshtml`, Bootstrap + theme toggle)   
+- **Tests/** — xUnit tests (`TaskItemTests`, `ValidationHelper`)  
