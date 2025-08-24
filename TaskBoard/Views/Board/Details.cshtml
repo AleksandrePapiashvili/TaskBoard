@@ -1,0 +1,37 @@
+﻿@model TaskBoard.Models.TaskItem
+@{
+    ViewData["Title"] = "Task details";
+}
+<h2 class="mb-3">@ViewData["Title"]</h2>
+
+<div class="card col-md-6 mb-3">
+    <div class="card-body">
+        <h4 class="card-title">@Model.Title</h4>
+        <p class="card-text">@Model.Description</p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="badge
+                @(Model.Status == TaskBoard.Models.TaskStatus.Todo ? "bg-secondary" :
+                                    Model.Status == TaskBoard.Models.TaskStatus.Doing ? "bg-info" : "bg-success")">
+                @Model.Status
+            </span>
+        </p>
+
+        <p>
+            <strong>Priority:</strong>
+            <span class="badge
+                @(Model.Priority == TaskBoard.Models.TaskPriority.High ? "bg-danger" :
+                                    Model.Priority == TaskBoard.Models.TaskPriority.Medium ? "bg-warning text-dark" : "bg-secondary")">
+                @Model.Priority
+            </span>
+        </p>
+
+        <p><strong>Created at:</strong> @Model.CreatedAt.ToLocalTime()</p>
+    </div>
+</div>
+
+<p>
+    <a class="btn btn-primary me-2" href="@Url.Action("Edit", "Board", new { id = Model.Id })">Edit</a>
+    <a class="btn btn-secondary" href="@Url.Action("Index", "Board")">Back to list</a>
+</p>

@@ -1,0 +1,59 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache/options
+.vs/
+
+# Visual Studio Code
+.vscode/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# NuGet packages
+*.nupkg
+*.snupkg
+*.nuspec
+*.psmdcp
+packages/
+*.dll
+*.exe
+
+# Database
+*.mdf
+*.ldf
+
+# Entity Framework
+Migrations/ *Designer.cs
+Migrations/ *resx
+
+# Others
+*.dbmdl
+*.bak
+*.log
+*.tmp
+*.temp
+*.swp
+
+# Publish
+publish/
+out/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Coverage
+*.coverage
+*.coveragexml
+TestResult*/

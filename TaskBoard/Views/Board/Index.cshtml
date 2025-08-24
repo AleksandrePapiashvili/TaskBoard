@@ -1,0 +1,102 @@
+﻿@model IEnumerable<TaskBoard.Models.TaskItem>
+@{
+    ViewData["Title"] = "Task Board";
+}
+<h2 class="mb-3">@ViewData["Title"]</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a class="btn btn-success" href="@Url.Action("Create", "Board")">➕ Create new task</a>
+
+    <div>
+        <span class="me-2">Sort by:</span>
+        <a class="btn btn-outline-secondary btn-sm me-1"
+           href="@Url.Action("Index", "Board", new { sort = "date" })">Date</a>
+        <a class="btn btn-outline-secondary btn-sm"
+           href="@Url.Action("Index", "Board", new { sort = "priority" })">Priority</a>
+    </div>
+</div>
+
+<table class="table table-striped table-hover table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Created at</th>
+            <th style="width: 380px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Title</td>
+
+                <td>
+                    <span class="badge
+                        @(t.Status == TaskBoard.Models.TaskStatus.Todo ? "bg-secondary" :
+                         t.Status == TaskBoard.Models.TaskStatus.Doing ? "bg-info" :
+                         "bg-success")">
+                        @t.Status
+                    </span>
+                </td>
+
+                <td>
+                    <span class="badge
+                        @(t.Priority == TaskBoard.Models.TaskPriority.High ? "bg-danger" :
+                         t.Priority == TaskBoard.Models.TaskPriority.Medium ? "bg-warning text-dark" :
+                         "bg-secondary")">
+                        @t.Priority
+                </span>
+            </td>
+
+                <td>@t.CreatedAt.ToLocalTime()</td>
+
+                <td>
+                    <!-- CRUD links -->
+                    <a class="btn btn-sm btn-outline-primary me-1"
+                       href="@Url.Action("Details", "Board", new { id = t.Id })">Details</a>
+                    <a class="btn btn-sm btn-outline-warning me-1"
+                       href="@Url.Action("Edit", "Board", new { id = t.Id })">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger me-2"
+                       href="@Url.Action("Delete", "Board", new { id = t.Id })">Delete</a>
+
+                    <!-- Status controls -->
+                @if (t.Status == TaskBoard.Models.TaskStatus.Todo)
+                    {
+                        <form method="post" asp-action="Move" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@t.Id" />
+                            <input type="hidden" name="to" value="Doing" />
+                            <button type="submit" class="btn btn-sm btn-primary">Start</button>
+                        </form>
+                    }
+                    else if (t.Status == TaskBoard.Models.TaskStatus.Doing)
+                    {
+                        <form method="post" asp-action="Move" class="d-inline me-1">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@t.Id" />
+                            <input type="hidden" name="to" value="Todo" />
+                            <button type="submit" class="btn btn-sm btn-secondary">Back to ToDo</button>
+                        </form>
+                        <form method="post" asp-action="Move" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@t.Id" />
+                            <input type="hidden" name="to" value="Done" />
+                            <button type="submit" class="btn btn-sm btn-success">Complete</button>
+                        </form>
+                    }
+                    else if (t.Status == TaskBoard.Models.TaskStatus.Done)
+                    {
+                        <form method="post" asp-action="Move" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@t.Id" />
+                            <input type="hidden" name="to" value="Doing" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Reopen</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
